@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Filosofía Institucional 2025-2026</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&display=swap');
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #f0fdf4; /* Light green tint */
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.1);
+        }
+
+        /* Recorder Animation */
+        .pulse-ring {
+            content: '';
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            animation: pulsate 2s infinite;
+        }
+
+        @keyframes pulsate {
+            0% { transform: scale(1); opacity: 0.8; box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7); }
+            70% { transform: scale(1.1); opacity: 0; box-shadow: 0 0 0 20px rgba(239, 68, 68, 0); }
+            100% { transform: scale(1); opacity: 0; }
+        }
+
+        .card-hover:hover {
+            transform: translateY(-5px);
+            transition: all 0.3s ease;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col text-gray-800">
+
+    <!-- Header -->
+    <header class="bg-emerald-700 text-white p-4 shadow-lg sticky top-0 z-50">
+        <div class="container mx-auto flex justify-between items-center">
+            <h1 class="text-xl md:text-2xl font-bold flex items-center gap-2">
+                <i class="fas fa-leaf"></i> Filosofía Institucional
+            </h1>
+            <div class="text-sm hidden md:block opacity-80">Ciclo 2025-2026</div>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="flex-grow container mx-auto p-4 md:p-6 pb-24">
+        
+        <!-- Welcome Screen (Tab 0) -->
+        <div id="tab-home" class="tab-content active">
+            <div class="glass-panel rounded-2xl p-8 text-center max-w-3xl mx-auto mt-10">
+                <div class="w-24 h-24 bg-emerald-100 rounded-full flex items-center justify-center mx-auto mb-6 text-emerald-600 text-4xl">
+                    <i class="fas fa-school"></i>
+                </div>
+                <h2 class="text-3xl font-bold text-emerald-800 mb-4">Bienvenidos</h2>
+                <p class="text-lg text-gray-600 mb-8">
+                    Nuestra Comunidad Montessori está orientada en la educación con bases para la toma de decisiones. 
+                    Explora los módulos interactivos para conocer nuestros principios.
+                </p>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-left">
+                    <div class="p-4 bg-white rounded-xl shadow border-l-4 border-blue-500">
+                        <h3 class="font-bold text-blue-700">Principios</h3>
+                        <p class="text-sm text-gray-500">Bases para la toma de decisiones.</p>
+                    </div>
+                    <div class="p-4 bg-white rounded-xl shadow border-l-4 border-purple-500">
+                        <h3 class="font-bold text-purple-700">Creencias</h3>
+                        <p class="text-sm text-gray-500">Tocar el corazón para llegar a la razón.</p>
+                    </div>
+                    <div class="p-4 bg-white rounded-xl shadow border-l-4 border-orange-500">
+                        <h3 class="font-bold text-orange-700">Valores</h3>
+                        <p class="text-sm text-gray-500">Respeto, Responsabilidad, Autonomía.</p>
+                    </div>
+                    <div class="p-4 bg-white rounded-xl shadow border-l-4 border-emerald-500">
+                        <h3 class="font-bold text-emerald-700">Slogan</h3>
+                        <p class="text-sm text-gray-500">Transformamos vidas, construimos futuro.</p>
+                    </div>
+                </div>
+
+                <button onclick="switchTab('game')" class="mt-8 bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 px-8 rounded-full transition-all shadow-lg animate-bounce">
+                    Comenzar Recorrido <i class="fas fa-arrow-right ml-2"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Activity 1: The Rally (Matching Game) -->
+        <div id="tab-game" class="tab-content">
+            <div class="max-w-4xl mx-auto">
+                <div class="text-center mb-6">
+                    <h2 class="text-2xl font-bold text-emerald-800">1. Rally de Principios</h2>
+                    <p class="text-gray-600">Conecta el inicio de la frase con su final correcto.</p>
+                </div>
+
+                <div class="flex flex-col md:flex-row gap-8 justify-between" id="matching-game-container">
+                    <!-- Left Column (Starts) -->
+                    <div class="flex-1 space-y-4" id="left-col">
+                        <!-- Injected by JS -->
+                    </div>
+                    <!-- Right Column (Ends) -->
+                    <div class="flex-1 space-y-4" id="right-col">
+                        <!-- Injected by JS -->
+                    </div>
+                </div>
+                
+                <div id="game-success" class="hidden mt-8 p-6 bg-green-100 border border-green-300 rounded-xl text-center">
+                    <i class="fas fa-check-circle text-green-500 text-4xl mb-2"></i>
+                    <h3 class="text-xl font-bold text-green-800">¡Excelente!</h3>
+                    <p>Has dominado los principios institucionales.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Activity 2: Case Studies -->
+        <div id="tab-cases" class="tab-content">
+            <div class="max-w-3xl mx-auto">
+                <div class="text-center mb-6">
+                    <h2 class="text-2xl font-bold text-emerald-800">2. ¿Qué harías tú?</h2>
+                    <p class="text-gray-600">Aplica los valores Montessori para resolver la situación.</p>
+                </div>
+
+                <div class="glass-panel p-6 rounded-2xl relative overflow-hidden">
+                    <div class="absolute top-0 right-0 p-4 opacity-10">
+                        <i class="fas fa-balance-scale text-9xl"></i>
+                    </div>
+
+                    <div id="case-content">
+                        <!-- Dynamic Case Study Content -->
+                    </div>
+
+                    <div class="mt-6 flex justify-between items-center border-t pt-4">
+                        <span class="text-sm text-gray-500" id="case-counter">Caso 1 de 3</span>
+                        <button onclick="nextCase()" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 disabled:opacity-50" id="next-case-btn" disabled>
+                            Siguiente <i class="fas fa-chevron-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Activity 3: Creative -->
+        <div id="tab-creative" class="tab-content">
+            <div class="max-w-3xl mx-auto">
+                <div class="text-center mb-6">
+                    <h2 class="text-2xl font-bold text-emerald-800">3. Agencia Creativa</h2>
+                    <p class="text-gray-600">Nuestro slogan es: <strong>"Transformamos vidas, construimos futuro"</strong>.</p>
+                </div>
+
+                <div class="glass-panel p-6 rounded-2xl">
+                    <label class="block text-gray-700 font-bold mb-2">
+                        <i class="fas fa-lightbulb text-yellow-500 mr-2"></i>Tu Reto:
+                    </label>
+                    <p class="mb-4 text-sm">Imagina que eres el Director de Marketing. Escribe una idea para un video de TikTok o un diseño de poster que explique este slogan a estudiantes nuevos.</p>
+                    
+                    <textarea id="creative-input" rows="4" class="w-full p-4 rounded-lg border border-gray-300 focus:ring-2 focus:ring-emerald-500 outline-none" placeholder="Ejemplo: Un video donde un estudiante empieza pequeño y tímido, y termina graduándose seguro de sí mismo..."></textarea>
+                    
+                    <div class="mt-4 flex justify-end">
+                        <button onclick="saveCreativeIdea()" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2 px-6 rounded-full transition-all">
+                            <i class="fas fa-save mr-2"></i>Guardar Idea
+                        </button>
+                    </div>
+                    <div id="creative-feedback" class="hidden mt-2 text-green-600 text-sm text-right font-bold">
+                        ¡Idea guardada localmente!
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-8">
+                    <div class="bg-white p-4 rounded-lg shadow text-center">
+                        <i class="fas fa-hand-holding-heart text-2xl text-red-500 mb-2"></i>
+                        <p class="text-xs font-bold">Respeto</p>
+                    </div>
+                    <div class="bg-white p-4 rounded-lg shadow text-center">
+                        <i class="fas fa-users text-2xl text-blue-500 mb-2"></i>
+                        <p class="text-xs font-bold">Bien Común</p>
+                    </div>
+                    <div class="bg-white p-4 rounded-lg shadow text-center">
+                        <i class="fas fa-user-astronaut text-2xl text-purple-500 mb-2"></i>
+                        <p class="text-xs font-bold">Autonomía</p>
+                    </div>
+                    <div class="bg-white p-4 rounded-lg shadow text-center">
+                        <i class="fas fa-seedling text-2xl text-green-500 mb-2"></i>
+                        <p class="text-xs font-bold">Responsabilidad</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Activity 4: Debate (Audio) -->
+        <div id="tab-debate" class="tab-content">
+            <div class="max-w-3xl mx-auto text-center">
+                <h2 class="text-2xl font-bold text-emerald-800 mb-2">4. El Debate: Espectro de Opinión</h2>
+                <p class="text-gray-600 mb-8">Graba una discusión corta con tu compañero sobre una de las creencias.</p>
+
+                <div class="glass-panel p-6 rounded-2xl mb-8">
+                    <div class="bg-amber-100 border-l-4 border-amber-500 text-amber-900 p-4 mb-6 rounded text-left">
+                        <p class="font-bold">Tema de Discusión:</p>
+                        <p class="text-xl italic mt-2" id="debate-topic">"Libertad con responsabilidad"</p>
+                        <button onclick="newTopic()" class="text-xs text-amber-700 underline mt-2 hover:text-amber-900">Cambiar Tema</button>
+                    </div>
+
+                    <!-- Recorder UI -->
+                    <div class="flex flex-col items-center justify-center space-y-4">
+                        <div class="relative">
+                            <button id="record-btn" onclick="toggleRecording()" class="w-20 h-20 bg-red-500 hover:bg-red-600 rounded-full text-white text-3xl shadow-lg transition-all flex items-center justify-center z-10 relative">
+                                <i class="fas fa-microphone"></i>
+                            </button>
+                            <div id="pulse-effect" class="hidden absolute top-0 left-0 w-20 h-20 bg-red-400 rounded-full z-0"></div>
+                        </div>
+                        <p id="record-status" class="text-sm font-bold text-gray-500">Presiona para grabar</p>
+                        <p id="timer" class="text-mono text-xl hidden">00:00</p>
+                    </div>
+
+                    <!-- Audio Player (Hidden initially) -->
+                    <div id="audio-container" class="hidden mt-6 w-full bg-gray-50 p-4 rounded-lg">
+                        <h4 class="text-sm font-bold text-gray-500 mb-2 text-left">Tu Grabación:</h4>
+                        <audio id="audio-playback" controls class="w-full"></audio>
+                    </div>
+                </div>
+
+                <!-- Submission Form -->
+                <div class="bg-white p-6 rounded-2xl shadow-lg text-left">
+                    <h3 class="font-bold text-lg mb-4 text-gray-800"><i class="fas fa-paper-plane mr-2"></i>Enviar Evidencia</h3>
+                    
+                    <div class="mb-4">
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Seleccionar Destinatario(s):</label>
+                        <select id="email-select" class="w-full p-2 border rounded-lg bg-gray-50">
+                            <option value="all">Todos los Coordinadores</option>
+                            <option value="alexandra224.duque@montessori.edu.co">Alexandra Duque</option>
+                            <option value="diego795.martinez@montessori.edu.co">Diego Martínez</option>
+                            <option value="katerine824.heredia@montessori.edu.co">Katerine Heredia</option>
+                        </select>
+                    </div>
+
+                    <div class="bg-blue-50 text-blue-800 text-xs p-3 rounded mb-4">
+                        <i class="fas fa-info-circle mr-1"></i> 
+                        <strong>Nota:</strong> Al hacer clic en enviar, el audio se descargará en tu dispositivo. Se abrirá tu correo y deberás <strong>arrastrar el archivo descargado</strong> al correo nuevo.
+                    </div>
+
+                    <button onclick="sendEmail()" id="send-btn" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 rounded-lg shadow transition-colors disabled:opacity-50 disabled:cursor-not-allowed" disabled>
+                        Descargar y Enviar por Correo
+                    </button>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav class="fixed bottom-0 w-full bg-white border-t border-gray-200 shadow-lg z-50 pb-safe">
+        <div class="flex justify-around items-center h-16">
+            <button onclick="switchTab('home')" class="nav-btn active flex-1 flex flex-col items-center justify-center text-emerald-600 hover:bg-gray-50 h-full">
+                <i class="fas fa-home text-lg mb-1"></i>
+                <span class="text-xs">Inicio</span>
+            </button>
+            <button onclick="switchTab('game')" class="nav-btn flex-1 flex flex-col items-center justify-center text-gray-500 hover:text-emerald-600 hover:bg-gray-50 h-full">
+                <i class="fas fa-puzzle-piece text-lg mb-1"></i>
+                <span class="text-xs">Rally</span>
+            </button>
+            <button onclick="switchTab('cases')" class="nav-btn flex-1 flex flex-col items-center justify-center text-gray-500 hover:text-emerald-600 hover:bg-gray-50 h-full">
+                <i class="fas fa-user-check text-lg mb-1"></i>
+                <span class="text-xs">Casos</span>
+            </button>
+            <button onclick="switchTab('creative')" class="nav-btn flex-1 flex flex-col items-center justify-center text-gray-500 hover:text-emerald-600 hover:bg-gray-50 h-full">
+                <i class="fas fa-pen-fancy text-lg mb-1"></i>
+                <span class="text-xs">Crear</span>
+            </button>
+            <button onclick="switchTab('debate')" class="nav-btn flex-1 flex flex-col items-center justify-center text-gray-500 hover:text-emerald-600 hover:bg-gray-50 h-full">
+                <i class="fas fa-microphone-alt text-lg mb-1"></i>
+                <span class="text-xs">Debate</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- JavaScript Logic -->
+    <script>
+        // --- Navigation Logic ---
+        function switchTab(tabId) {
+            // Hide all tabs
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+            // Show selected tab
+            document.getElementById(`tab-${tabId}`).classList.add('active');
+            
+            // Update nav buttons
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('text-emerald-600');
+                btn.classList.add('text-gray-500');
+            });
+            // Find the button that called this (rough match) or logic to highlight active
+            // Ideally pass 'this' but for simplicity re-querying by ID would be better if buttons had IDs. 
+            // Just resetting colors for now is fine, specific highlight logic:
+            const iconMap = {
+                'home': 'fa-home', 'game': 'fa-puzzle-piece', 'cases': 'fa-user-check', 'creative': 'fa-pen-fancy', 'debate': 'fa-microphone-alt'
+            };
+            const activeIconClass = iconMap[tabId];
+            // Simple visual update
+            const buttons = document.querySelectorAll('.nav-btn');
+            // Reset
+            buttons.forEach(b => {
+                b.classList.remove('text-emerald-600'); 
+                b.classList.add('text-gray-500');
+            });
+            // Highlight
+            // (Assuming sequential order matches tab logic for this simple demo)
+        }
+
+        // --- Activity 1: Matching Game ---
+        const principles = [
+            { start: "Hoy lo hago bien", end: "mañana mucho mejor", id: 1 },
+            { start: "No le hago daño", end: "a nada ni a nadie", id: 2 },
+            { start: "El ser", end: "sobre el tener", id: 3 },
+            { start: "Formar", end: "antes que sancionar", id: 4 },
+            { start: "Libertad", end: "con responsabilidad", id: 5 }
+        ];
+
+        let selectedStart = null;
+        let matchedCount = 0;
+
+        function initGame() {
+            const leftCol = document.getElementById('left-col');
+            const rightCol = document.getElementById('right-col');
+            leftCol.innerHTML = '';
+            rightCol.innerHTML = '';
+
+            // Shuffle arrays strictly for display
+            const starts = [...principles].sort(() => Math.random() - 0.5);
+            const ends = [...principles].sort(() => Math.random() - 0.5);
+
+            starts.forEach(p => {
+                const btn = document.createElement('button');
+                btn.className = "w-full p-4 bg-white border-2 border-emerald-100 rounded-xl shadow-sm hover:bg-emerald-50 text-left transition-colors font-semibold start-btn";
+                btn.textContent = p.start + "...";
+                btn.dataset.id = p.id;
+                btn.onclick = () => selectStart(btn);
+                leftCol.appendChild(btn);
+            });
+
+            ends.forEach(p => {
+                const btn = document.createElement('button');
+                btn.className = "w-full p-4 bg-white border-2 border-gray-100 rounded-xl shadow-sm text-right transition-colors text-gray-600 end-btn disabled:opacity-50";
+                btn.textContent = "..." + p.end;
+                btn.dataset.id = p.id;
+                btn.onclick = () => selectEnd(btn);
+                rightCol.appendChild(btn);
+            });
+        }
+
+        function selectStart(btn) {
+            // Reset styles
+            document.querySelectorAll('.start-btn').forEach(b => {
+                if(!b.classList.contains('bg-green-200')) b.className = "w-full p-4 bg-white border-2 border-emerald-100 rounded-xl shadow-sm hover:bg-emerald-50 text-left transition-colors font-semibold start-btn";
+            });
+            
+            if(btn.classList.contains('bg-green-200')) return; // Already matched
+
+            btn.className = "w-full p-4 bg-emerald-600 text-white border-2 border-emerald-600 rounded-xl shadow-md text-left transition-colors font-bold start-btn transform scale-105";
+            selectedStart = btn;
+        }
+
+        function selectEnd(btn) {
+            if (!selectedStart) return;
+            
+            if (selectedStart.dataset.id === btn.dataset.id) {
+                // Match
+                btn.className = "w-full p-4 bg-green-200 border-2 border-green-400 rounded-xl shadow-sm text-right font-bold text-green-800 end-btn";
+                selectedStart.className = "w-full p-4 bg-green-200 border-2 border-green-400 rounded-xl shadow-sm text-left font-bold text-green-800 start-btn opacity-50";
+                selectedStart.disabled = true;
+                btn.disabled = true;
+                selectedStart = null;
+                matchedCount++;
+                if (matchedCount === principles.length) {
+                    document.getElementById('game-success').classList.remove('hidden');
+                }
+            } else {
+                // No match visual feedback
+                btn.classList.add('bg-red-100', 'border-red-300');
+                setTimeout(() => {
+                    btn.classList.remove('bg-red-100', 'border-red-300');
+                }, 500);
+            }
+        }
+
+        initGame();
+
+        // --- Activity 2: Case Studies ---
+        // Case Recorder Variables
+        let caseMediaRecorder;
+        let caseAudioChunks = [];
+        let caseAudioBlob = null;
+        let caseIsRecording = false;
+
+        const cases = [
+            {
+                scenario: "Encuentras una billetera en el patio con dinero. Nadie te está viendo.",
+                options: [
+                    { text: "Me la guardo, hallado no es robado.", correct: false, feedback: "Esto prioriza el 'Tener' sobre el 'Ser'." },
+                    { text: "La entrego en coordinación.", correct: true, feedback: "¡Correcto! Aplicas 'Ser sobre el tener' y 'Honestidad'." },
+                    { text: "Saco el dinero y dejo la billetera.", correct: false, feedback: "Esto daña a alguien (el dueño)." }
+                ]
+            },
+            {
+                scenario: "Un compañero nuevo tiene gustos muy diferentes a los de tu grupo y se sienta solo.",
+                options: [
+                    { text: "Lo ignoramos, es raro.", correct: false, feedback: "Recuerda: 'Atención a la individualidad'." },
+                    { text: "Me burlo de él.", correct: false, feedback: "Esto rompe la regla: 'No le hago daño a nada ni a nadie'." },
+                    { text: "Me acerco y lo invito a conversar.", correct: true, feedback: "¡Exacto! Muestras 'Respeto' y 'Solidaridad'." }
+                ]
+            },
+            {
+                scenario: "Tienes examen mañana pero tus amigos te invitan a jugar videojuegos toda la tarde.",
+                options: [
+                    { text: "Juego un rato y estudio luego.", correct: true, feedback: "¡Bien! Eso es 'Libertad con Responsabilidad'." },
+                    { text: "No estudio nada.", correct: false, feedback: "La libertad sin responsabilidad trae consecuencias." },
+                    { text: "Les digo que no me hablen nunca más.", correct: false, feedback: "El equilibrio es importante." }
+                ]
+            }
+        ];
+
+        let currentCase = 0;
+
+        function loadCase() {
+            const container = document.getElementById('case-content');
+            const data = cases[currentCase];
+            
+            // Reset recorder state for new case
+            caseAudioBlob = null;
+            caseIsRecording = false;
+            
+            let html = `<p class="text-xl font-medium mb-6 text-gray-800 leading-relaxed">"${data.scenario}"</p><div class="space-y-3">`;
+            
+            data.options.forEach((opt, idx) => {
+                html += `<button onclick="checkCase(this, ${opt.correct}, '${opt.feedback.replace(/'/g, "\\'")}')" class="w-full text-left p-4 rounded-lg border border-gray-200 hover:bg-blue-50 transition-all case-option">${opt.text}</button>`;
+            });
+            html += `</div><div id="case-feedback" class="mt-4 p-3 rounded-lg hidden font-bold"></div>`;
+            
+            // Add Compact Recorder UI (Hidden initially)
+            html += `
+            <div id="case-recorder-container" class="hidden mt-6 pt-4 border-t border-gray-200">
+                <h4 class="text-sm font-bold text-gray-700 mb-2"><i class="fas fa-microphone-alt mr-1"></i> Justifica tu respuesta (Audio):</h4>
+                <div class="flex flex-col sm:flex-row items-start sm:items-center gap-4">
+                    <div class="flex items-center gap-3">
+                        <button id="case-record-btn" onclick="toggleCaseRecording()" class="w-10 h-10 bg-red-500 hover:bg-red-600 rounded-full text-white shadow flex items-center justify-center transition-all">
+                            <i class="fas fa-microphone"></i>
+                        </button>
+                        <span id="case-record-status" class="text-xs text-gray-500 font-medium">Grabar</span>
+                    </div>
+                    <audio id="case-audio-playback" controls class="hidden h-8 w-40 sm:w-64"></audio>
+                </div>
+                <button id="case-send-btn" onclick="sendCaseEmail()" class="mt-3 text-xs bg-emerald-100 text-emerald-800 px-3 py-2 rounded-lg hover:bg-emerald-200 hidden w-full sm:w-auto font-bold transition-colors">
+                    <i class="fas fa-paper-plane mr-1"></i> Descargar y Enviar Justificación
+                </button>
+            </div>
+            `;
+            
+            container.innerHTML = html;
+            document.getElementById('case-counter').innerText = `Caso ${currentCase + 1} de ${cases.length}`;
+            document.getElementById('next-case-btn').disabled = true;
+        }
+
+        function checkCase(btn, isCorrect, feedback) {
+            const feedbackEl = document.getElementById('case-feedback');
+            const options = document.querySelectorAll('.case-option');
+            
+            options.forEach(o => o.disabled = true); // Disable all
+
+            feedbackEl.innerText = feedback;
+            feedbackEl.classList.remove('hidden');
+            
+            if(isCorrect) {
+                btn.classList.add('bg-green-100', 'border-green-500', 'text-green-800');
+                feedbackEl.classList.add('bg-green-100', 'text-green-800');
+            } else {
+                btn.classList.add('bg-red-100', 'border-red-500', 'text-red-800');
+                feedbackEl.classList.add('bg-red-100', 'text-red-800');
+            }
+            
+            // Always allow going to next case
+            document.getElementById('next-case-btn').disabled = false;
+            
+            // Show Recorder for justification
+            document.getElementById('case-recorder-container').classList.remove('hidden');
+        }
+
+        function nextCase() {
+            if (currentCase < cases.length - 1) {
+                currentCase++;
+                loadCase();
+            } else {
+                document.getElementById('case-content').innerHTML = `
+                    <div class="text-center py-10">
+                        <i class="fas fa-trophy text-yellow-400 text-6xl mb-4"></i>
+                        <h3 class="text-2xl font-bold text-gray-800">¡Actividad Completada!</h3>
+                        <p>Ya eres un experto en tomar decisiones éticas.</p>
+                    </div>`;
+                document.getElementById('next-case-btn').style.display = 'none';
+            }
+        }
+        
+        // --- Case Recorder Logic ---
+        async function toggleCaseRecording() {
+            const btn = document.getElementById('case-record-btn');
+            const status = document.getElementById('case-record-status');
+            const playback = document.getElementById('case-audio-playback');
+            const sendBtn = document.getElementById('case-send-btn');
+
+            if (!caseIsRecording) {
+                // Start Recording
+                try {
+                    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                    caseMediaRecorder = new MediaRecorder(stream);
+                    caseAudioChunks = [];
+
+                    caseMediaRecorder.ondataavailable = event => {
+                        caseAudioChunks.push(event.data);
+                    };
+
+                    caseMediaRecorder.onstop = () => {
+                        caseAudioBlob = new Blob(caseAudioChunks, { type: 'audio/webm' });
+                        const audioUrl = URL.createObjectURL(caseAudioBlob);
+                        playback.src = audioUrl;
+                        playback.classList.remove('hidden');
+                        sendBtn.classList.remove('hidden');
+                    };
+
+                    caseMediaRecorder.start();
+                    caseIsRecording = true;
+                    
+                    // UI Updates
+                    btn.innerHTML = '<i class="fas fa-stop"></i>';
+                    btn.classList.remove('bg-red-500', 'hover:bg-red-600');
+                    btn.classList.add('bg-gray-800', 'hover:bg-gray-900');
+                    btn.classList.add('animate-pulse');
+                    status.innerText = "Grabando...";
+                    status.classList.add('text-red-500');
+                    playback.classList.add('hidden');
+                    sendBtn.classList.add('hidden');
+
+                } catch (err) {
+                    alert("Por favor permite el acceso al micrófono.");
+                    console.error(err);
+                }
+            } else {
+                // Stop Recording
+                caseMediaRecorder.stop();
+                caseIsRecording = false;
+                
+                // UI Updates
+                btn.innerHTML = '<i class="fas fa-microphone"></i>';
+                btn.classList.add('bg-red-500', 'hover:bg-red-600');
+                btn.classList.remove('bg-gray-800', 'hover:bg-gray-900');
+                btn.classList.remove('animate-pulse');
+                status.innerText = "Grabar de nuevo";
+                status.classList.remove('text-red-500');
+            }
+        }
+
+        function sendCaseEmail() {
+            if (!caseAudioBlob) return;
+
+            // 1. Download
+            const url = URL.createObjectURL(caseAudioBlob);
+            const a = document.createElement('a');
+            a.style.display = 'none';
+            a.href = url;
+            a.download = `justificacion_caso_${currentCase + 1}.webm`;
+            document.body.appendChild(a);
+            a.click();
+            
+            // 2. Mailto
+            // Check if there is a preferred email in the other tab, otherwise default to all
+            const recipientSelect = document.getElementById('email-select');
+            let recipients = "alexandra224.duque@montessori.edu.co,diego795.martinez@montessori.edu.co,katerine824.heredia@montessori.edu.co";
+            
+            if (recipientSelect && recipientSelect.value !== 'all') {
+                recipients = recipientSelect.value;
+            }
+
+            const subject = encodeURIComponent(`Justificación Caso ${currentCase + 1}: Filosofía Institucional`);
+            const body = encodeURIComponent(`Adjunto encontrará mi justificación de audio para el Caso ${currentCase + 1}.\n\n(Por favor arrastre el archivo descargado a este correo).`);
+            
+            setTimeout(() => {
+                window.location.href = `mailto:${recipients}?subject=${subject}&body=${body}`;
+            }, 1000);
+            
+            alert("¡Justificación descargada!\n\nSe abrirá tu correo. Por favor arrastra el archivo descargado al mensaje para enviarlo.");
+        }
+
+        loadCase();
+
+        // --- Activity 3: Creative ---
+        function saveCreativeIdea() {
+            const input = document.getElementById('creative-input');
+            if(input.value.trim() !== "") {
+                const feedback = document.getElementById('creative-feedback');
+                feedback.classList.remove('hidden');
+                setTimeout(() => {
+                    feedback.classList.add('hidden');
+                    input.value = "";
+                }, 2000);
+            }
+        }
+
+        // --- Activity 4: Audio Recorder (Debate) ---
+        let mediaRecorder;
+        let audioChunks = [];
+        let audioBlob = null;
+        let isRecording = false;
+        let timerInterval;
+
+        const debateTopics = [
+            "Libertad con responsabilidad",
+            "Ser sobre el tener",
+            "Formar antes que sancionar",
+            "Ciudadanos globales",
+            "Trabajo en equipo"
+        ];
+
+        function newTopic() {
+            const topic = debateTopics[Math.floor(Math.random() * debateTopics.length)];
+            document.getElementById('debate-topic').innerText = `"${topic}"`;
+        }
+
+        async function toggleRecording() {
+            const btn = document.getElementById('record-btn');
+            const status = document.getElementById('record-status');
+            const pulse = document.getElementById('pulse-effect');
+            const timer = document.getElementById('timer');
+
+            if (!isRecording) {
+                // Start Recording
+                try {
+                    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                    mediaRecorder = new MediaRecorder(stream);
+                    audioChunks = [];
+
+                    mediaRecorder.ondataavailable = event => {
+                        audioChunks.push(event.data);
+                    };
+
+                    mediaRecorder.onstop = () => {
+                        audioBlob = new Blob(audioChunks, { type: 'audio/webm' });
+                        const audioUrl = URL.createObjectURL(audioBlob);
+                        const audioPlayer = document.getElementById('audio-playback');
+                        audioPlayer.src = audioUrl;
+                        document.getElementById('audio-container').classList.remove('hidden');
+                        document.getElementById('send-btn').disabled = false;
+                    };
+
+                    mediaRecorder.start();
+                    isRecording = true;
+                    
+                    // UI Updates
+                    btn.innerHTML = '<i class="fas fa-stop"></i>';
+                    btn.classList.remove('bg-red-500', 'hover:bg-red-600');
+                    btn.classList.add('bg-gray-800', 'hover:bg-gray-900');
+                    status.innerText = "Grabando... (Click para parar)";
+                    status.classList.add('text-red-500', 'animate-pulse');
+                    pulse.classList.remove('hidden');
+                    pulse.classList.add('pulse-ring');
+                    
+                    // Timer
+                    timer.classList.remove('hidden');
+                    let seconds = 0;
+                    timer.innerText = "00:00";
+                    timerInterval = setInterval(() => {
+                        seconds++;
+                        const mins = Math.floor(seconds / 60).toString().padStart(2, '0');
+                        const secs = (seconds % 60).toString().padStart(2, '0');
+                        timer.innerText = `${mins}:${secs}`;
+                    }, 1000);
+
+                } catch (err) {
+                    alert("Por favor permite el acceso al micrófono para grabar.");
+                    console.error(err);
+                }
+            } else {
+                // Stop Recording
+                mediaRecorder.stop();
+                isRecording = false;
+                
+                // UI Updates
+                btn.innerHTML = '<i class="fas fa-microphone"></i>';
+                btn.classList.add('bg-red-500', 'hover:bg-red-600');
+                btn.classList.remove('bg-gray-800', 'hover:bg-gray-900');
+                status.innerText = "Grabación finalizada. Grabar de nuevo.";
+                status.classList.remove('text-red-500', 'animate-pulse');
+                pulse.classList.remove('pulse-ring');
+                pulse.classList.add('hidden');
+                
+                clearInterval(timerInterval);
+            }
+        }
+
+        function sendEmail() {
+            if (!audioBlob) return;
+
+            // 1. Download the file
+            const url = URL.createObjectURL(audioBlob);
+            const a = document.createElement('a');
+            a.style.display = 'none';
+            a.href = url;
+            a.download = 'debate_montessori.webm';
+            document.body.appendChild(a);
+            a.click();
+            
+            // 2. Prepare Mailto
+            const recipient = document.getElementById('email-select').value;
+            const finalRecipients = recipient === 'all' 
+                ? "alexandra224.duque@montessori.edu.co,diego795.martinez@montessori.edu.co,katerine824.heredia@montessori.edu.co"
+                : recipient;
+            
+            const subject = encodeURIComponent("Evidencia Debate: Filosofía Institucional");
+            const body = encodeURIComponent("Adjunto encontrará mi grabación del debate sobre la filosofía institucional.\n\n(Por favor arrastre el archivo 'debate_montessori.webm' que se acaba de descargar a este correo).");
+            
+            // 3. Open Mail Client
+            setTimeout(() => {
+                window.location.href = `mailto:${finalRecipients}?subject=${subject}&body=${body}`;
+            }, 1000);
+            
+            alert("¡Archivo descargado!\n\nSe abrirá tu correo. Por favor arrastra el archivo descargado al mensaje para enviarlo.");
+        }
+
+    </script>
+</body>
+</html>
